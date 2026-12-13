@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>PETROPERÚ Conecta</title>
+  <meta name="description" content="Prototipo académico de PETROPERÚ Conecta para transportistas, empresarios y conductores.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="site-head">
+      <a class="brand" href="#" aria-label="PETROPERÚ Conecta, inicio">PETROPERÚ CONECTA</a>
+      <nav class="profile-nav" aria-label="Seleccionar perfil">
+        <button class="profile-button active" data-screen="transportista">Transportista</button>
+        <button class="profile-button" data-screen="empresario">Empresario</button>
+        <button class="profile-button" data-screen="conductor">Conductor</button>
+      </nav>
+    </header>
+
+    <section class="screen active" id="transportista" aria-labelledby="title-transportista">
+      <div class="panel">
+        <h1 id="title-transportista">Encuentra combustible en tu ruta</h1>
+        <p class="intro">Consulta estaciones, precios y disponibilidad.</p>
+        <form id="route-form" class="stack">
+          <label class="field route-field">
+            <span class="sr-only">Destino o ruta</span>
+            <span class="pin" aria-hidden="true">⌖</span>
+            <input id="destination" type="text" placeholder="Ingresar destino o ruta..." required>
+          </label>
+          <div class="card stations-card">
+            <h2>Estaciones cercanas</h2>
+            <div class="map-placeholder" role="img" aria-label="Espacio ilustrativo para el mapa de estaciones">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 12 17 7l14 5 12-5v29l-12 5-14-5-12 5V12Z"/><path d="M17 7v29M31 12v29"/></svg>
+              <span>Mapa de estaciones disponibles</span>
+            </div>
+            <div class="station-row">
+              <div><strong>Estación A</strong><p>Precio y distancia de referencia</p></div>
+              <span class="availability">Disponible</span>
+            </div>
+            <div id="route-result" class="inline-result" aria-live="polite"></div>
+          </div>
+          <button class="primary" type="submit">Consultar estaciones</button>
+        </form>
+        <p class="assistant"><span class="bot-icon" aria-hidden="true">▣</span> Asistente IA: encuentra una estación según tu ruta.</p>
+        <div class="assistant-answer" id="route-assistant" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section class="screen" id="empresario" aria-labelledby="title-empresario">
+      <div class="panel">
+        <h1 id="title-empresario">Solicitud de abastecimiento</h1>
+        <p class="intro">Completa los datos de tu empresa y registra tu solicitud.</p>
+        <form id="supply-form" class="stack">
+          <div class="card form-card">
+            <h2>Datos de la empresa</h2>
+            <label class="form-field">Nombre de la empresa
+              <input id="company" type="text" placeholder="Ingresar nombre..." required>
+            </label>
+            <label class="form-field">Tipo de combustible
+              <select id="fuel" required>
+                <option value="">Seleccionar producto...</option>
+                <option>Diésel</option><option>Gasohol regular</option><option>Gasohol premium</option><option>GLP</option>
+              </select>
+            </label>
+            <label class="form-field">Volumen requerido
+              <input id="volume" type="number" min="1" placeholder="Ingresar cantidad..." required>
+            </label>
+            <h2 class="subheading">Documentos requeridos</h2>
+            <label class="check-row"><input id="documents" type="checkbox"> <span>Documentos adjuntos</span></label>
+          </div>
+          <div class="assistant-card">
+            <h2><span class="bot-icon" aria-hidden="true">▣</span> Asistente inteligente</h2>
+            <p>Revisa si falta algún dato o documento antes de enviar.</p>
+            <div id="supply-feedback" aria-live="polite"></div>
+          </div>
+          <button class="primary" type="submit">Revisar y enviar solicitud</button>
+        </form>
+        <p class="status" id="supply-status" aria-live="polite">Estado: pendiente de confirmación</p>
+      </div>
+    </section>
+
+    <section class="screen" id="conductor" aria-labelledby="title-conductor">
+      <div class="panel">
+        <h1 id="title-conductor">Encuentra el combustible adecuado</h1>
+        <p class="intro">Conoce las opciones para tu vehículo.</p>
+        <form id="vehicle-form" class="stack">
+          <div class="card form-card">
+            <h2>Datos de tu vehículo</h2>
+            <label class="form-field">Marca y modelo
+              <input id="vehicle" type="text" placeholder="Seleccionar vehículo..." required>
+            </label>
+            <label class="form-field">Tipo de motor
+              <select id="engine" required>
+                <option value="">Seleccionar tipo...</option>
+                <option>Gasolina</option><option>Diésel</option><option>Híbrido</option><option>GLP / GNV</option>
+              </select>
+            </label>
+          </div>
+          <div class="card recommendation">
+            <h2>Recomendación inteligente</h2>
+            <div class="fuel-recommendation"><span class="pump-icon" aria-hidden="true">♧</span><strong>Combustible recomendado</strong></div>
+            <p id="fuel-advice">Consulta el manual del fabricante y compara las alternativas.</p>
+            <div id="vehicle-feedback" class="inline-result" aria-live="polite"></div>
+          </div>
+          <button class="primary" type="submit">Comparar combustibles</button>
+        </form>
+        <p class="assistant"><span class="bot-icon" aria-hidden="true">▣</span> Asistente IA: explica las diferencias entre combustibles.</p>
+      </div>
+    </section>
+
+    <footer>Prototipo académico de demostración. No registra pedidos reales ni consulta inventarios o precios en tiempo real.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
