@@ -1,0 +1,56 @@
+:root{--navy:#203653;--red:#df2629;--red-dark:#c91f24;--bg:#fff;--panel:#f0f3f6;--text:#17191d;--muted:#526176;--line:#dedfe2;--green:#07863e}
+*{box-sizing:border-box}
+body{margin:0;background:#fafafa;color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45}
+.page{width:min(100% - 32px,900px);margin:28px auto 34px}
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.brand{font-size:16px;font-weight:700;color:#17191d;text-decoration:none;letter-spacing:.1px}
+.profile-nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.profile-button{border:0;border-radius:18px;padding:6px 12px;background:#e8edf2;color:var(--navy);font:inherit;cursor:pointer}
+.profile-button[data-screen=transportista]{background:#d8f2e2;color:#07863e}
+.profile-button[data-screen=empresario]{background:#e4f0ff;color:#1674cd}
+.profile-button[data-screen=conductor]{background:#eee3ff;color:#7742b5}
+.profile-button.active{outline:2px solid currentColor;outline-offset:1px}
+.screen{display:none;border:1px solid var(--line);border-radius:13px;padding:14px;background:#fff}
+.screen.active{display:block}
+.panel{background:var(--panel);border-radius:10px;padding:18px 14px 14px}
+h1{font-size:19px;color:var(--navy);margin:0 0 8px;font-weight:700}
+.intro{color:var(--muted);margin:0 0 8px;font-size:13px}
+.stack{display:grid;gap:9px}
+.card{background:#fff;border-radius:10px;padding:10px}
+h2{font-size:16px;font-weight:600;margin:0 0 8px}
+.field{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;min-height:47px;padding:0 11px}
+.pin{font-size:22px;color:var(--red);line-height:1}
+input,select{font:inherit;color:#314158}
+.route-field input{width:100%;height:44px;border:0;outline:0;background:transparent;font-size:16px}
+input::placeholder{color:#58677d;opacity:1}
+.map-placeholder{height:112px;background:#dce6ed;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:var(--muted);margin:4px 0 8px}
+.map-placeholder svg{width:34px;height:34px;fill:none;stroke:#526176;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.station-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.station-row strong{font-size:16px}
+.station-row p{font-size:13px;color:var(--muted);margin:6px 0 0}
+.availability{color:var(--green);font-weight:600}
+.primary{height:47px;border:0;border-radius:9px;background:var(--red);color:white;font-size:16px;font-weight:700;cursor:pointer}
+.primary:hover{background:var(--red-dark)}
+.primary:focus-visible,.profile-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8bb8ed;outline-offset:2px}
+.assistant{display:flex;align-items:center;gap:9px;color:#46566d;font-size:13px;margin:12px 2px 0}
+.bot-icon{color:var(--red);font-weight:700}
+.form-card{padding:10px 8px}
+.form-field{display:grid;gap:5px;color:#65758c;font-size:12px;margin:9px 0}
+.form-field input,.form-field select{height:34px;width:100%;border:1px solid var(--line);border-radius:7px;background:#fff;padding:0 8px;font-size:12px}
+.subheading{margin-top:8px}
+.check-row{display:flex;align-items:center;gap:7px;color:#46566d;font-size:12px;margin-top:7px}
+.check-row input{accent-color:var(--green);width:16px;height:16px}
+.assistant-card{background:#fff0e7;border-radius:9px;padding:10px 9px;color:var(--text)}
+.assistant-card h2{font-size:14px;margin-bottom:5px}
+.assistant-card p{font-size:12px;color:var(--muted);margin:0}
+.assistant-card #supply-feedback{font-size:12px;margin-top:5px;color:var(--navy)}
+.status{color:var(--green);font-size:12px;margin:6px 1px 0}
+.recommendation{padding:10px 8px}
+.fuel-recommendation{display:flex;align-items:center;gap:9px;font-size:16px}
+.pump-icon{font-size:25px;color:var(--red)}
+.recommendation p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.inline-result{font-size:12px;color:var(--navy);margin-top:7px}
+.assistant-answer{padding:9px 11px;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--navy);font-size:13px;margin-top:8px}
+footer{text-align:center;color:#778398;font-size:11px;margin:12px 8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.page{width:min(100% - 20px,900px);margin:14px auto}.site-head{align-items:flex-start;flex-direction:column}.profile-nav{justify-content:flex-start}.screen{padding:9px}.panel{padding:14px 10px}.map-placeholder{height:100px}}
